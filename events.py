@@ -1,95 +1,91 @@
-"""In-memory campus event rules. The menu checks admin access before creation."""
+"""Rules for a single campus event session. No console input or output."""
 
-from dataclasses import dataclass, field
-
-
-@dataclass(frozen=True)
-class Event:
-    """Read-only event summary. It never exposes students' names."""
-
-    event_id: int
-    title: str
-    capacity: int
-    seats_left: int
+MAX_TEXT = 80
 
 
-@dataclass
-class _Record:
-    """Mutable data owned by one registry."""
-
-    title: str
-    capacity: int
-    students: set[str] = field(default_factory=set)
-
-    def summary(self, event_id: int) -> Event:
-        """Return the current free count in a new immutable Event."""
-        return Event(event_id, self.title, self.capacity, self.capacity - len(self.students))
-
-
-def _text(value: str, label: str) -> str:
-    """Return clean printable text or raise ValueError without changing state."""
+def clean_text(value: str, label: str) -> str:
+    """Return trimmed text with single spaces. Raise ValueError for unsafe input."""
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{label} is required.")
-    if not value.isprintable() or len(value) > 80:
-        raise ValueError(f"{label} must be at most 80 printable characters.")
+    if len(value) > MAX_TEXT or not value.isprintable():
+        raise ValueError(f"{label} must be at most {MAX_TEXT} printable characters.")
     return " ".join(value.split())
 
 
-class Registry:
-    """Hold one session of events. A name identifies a student within an event."""
+def student_key(name: str) -> str:
+    """Return one consistent name for booking and cancellation, or raise ValueError."""
+    return clean_text(name, "Student name").casefold()
 
-    def __init__(self):
-        """Start with no events. IDs are assigned in creation order."""
-        self._events: dict[int, _Record] = {}
 
-    def add_event(self, title: str, capacity: int) -> Event:
-        """Store one event and return its summary. The caller checks admin access.
+class Event:
+    """One event with its own set of registered names."""
 
-        An empty or unsafe title or a non-positive/non-integer capacity raises
-        ValueError. Rejected events do not consume an ID.
-        """
-        title = _text(title, "Title")
+    def __init__(self, title: str, capacity: int):
+        """Create an empty event. Invalid titles or capacities raise ValueError."""
+        self.title = clean_text(title, "Title")
         if type(capacity) is not int or capacity < 1:
             raise ValueError("Capacity must be a positive integer.")
-        event_id = len(self._events) + 1
-        self._events[event_id] = _Record(title, capacity)
-        return self._events[event_id].summary(event_id)
+        self.capacity = capacity
+        self.students = set()
 
-    def _lookup(self, event_id: int) -> _Record:
-        """Find a stored record by integer ID or raise ValueError."""
+    def seats_left(self) -> int:
+        """Return the free count without changing any booking."""
+        return self.capacity - len(self.students)
+
+
+class Registry:
+    """Store events by ID for one session. The menu checks admin access."""
+
+    def __init__(self):
+        """Start with an empty dictionary."""
+        self._events = {}
+
+    def add_event(self, title: str, capacity: int) -> int:
+        """Store a valid event and return its new ID. ValueError leaves no record."""
+        event = Event(title, capacity)
+        event_id = len(self._events) + 1
+        self._events[event_id] = event
+        return event_id
+
+    def list_available(self) -> list[tuple[int, str, int]]:
+        """Return (ID, title, free seats) for each open event, without changing it."""
+        available = []
+        for event_id, event in self._events.items():
+            free = event.seats_left()
+            if free > 0:
+                available.append((event_id, event.title, free))
+        return available
+
+    def _lookup(self, event_id: int) -> Event:
+        """Find an event, even if full. Raise ValueError for an invalid ID."""
         if type(event_id) is not int or event_id not in self._events:
             raise ValueError("Unknown event ID.")
         return self._events[event_id]
 
-    def list_available(self) -> list[Event]:
-        """Return new summaries in ID order for events with free seats. No writes."""
-        return [r.summary(i) for i, r in self._events.items()
-                if len(r.students) < r.capacity]
+    def register(self, event_id: int, name: str) -> int:
+        """Book name at event_id and return the remaining seat count.
 
-    def register(self, event_id: int, name: str) -> Event:
-        """Book one seat for name at event_id and return the updated summary.
-
-        Raise ValueError for an unknown ID, invalid name, duplicate or full
-        event. On failure all existing bookings stay unchanged.
+        An invalid ID, bad name, duplicate or full event raises ValueError.
+        A rejected attempt changes no bookings.
         """
         event = self._lookup(event_id)
-        key = _text(name, "Student name").casefold()
+        key = student_key(name)
         if key in event.students:
             raise ValueError("Already registered.")
         if len(event.students) >= event.capacity:
             raise ValueError("Event is full.")
         event.students.add(key)
-        return event.summary(event_id)
+        return event.seats_left()
 
-    def cancel(self, event_id: int, name: str) -> Event:
-        """Remove one booking for name at event_id and return its new summary.
+    def cancel(self, event_id: int, name: str) -> int:
+        """Remove name from event_id and return the new free count.
 
-        Raise ValueError for an unknown ID, invalid name or missing booking.
-        A failed cancellation leaves all seats unchanged.
+        An invalid ID, bad name or missing booking raises ValueError.
+        A failed cancellation changes no bookings.
         """
         event = self._lookup(event_id)
-        key = _text(name, "Student name").casefold()
+        key = student_key(name)
         if key not in event.students:
             raise ValueError("No registration found.")
         event.students.remove(key)
-        return event.summary(event_id)
+        return event.seats_left()

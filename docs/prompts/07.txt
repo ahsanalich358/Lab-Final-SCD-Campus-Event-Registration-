@@ -1,0 +1,7 @@
+Act as a software construction reviewer helping a beginner.
+Build a simpler version of the menu and check its complexity.
+Inputs | Inspect run(), its repeated input lines and the Radon result B (6). Preserve choices 0 through 4 and all messages.
+Expected output | Separate one action from the loop. Keep each function at Radon A (1 to 5). Report before and after scores and the lint result.
+Handle | Bad input must show a reason and return to the menu. A wrong admin key must leave the list unchanged.
+Constraints | Use clear names, small functions and plain if statements. Avoid extra frameworks, repeated logic and changes to the public API.
+Include | Run the whole test suite. Explain the effect of the refactor and what a low score cannot prove.
