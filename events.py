@@ -72,7 +72,7 @@ class Registry:
         key = student_key(name)
         if key in event.students:
             raise ValueError("Already registered.")
-        if len(event.students) > event.capacity:
+        if len(event.students) >= event.capacity:
             raise ValueError("Event is full.")
         event.students.add(key)
         return event.seats_left()
