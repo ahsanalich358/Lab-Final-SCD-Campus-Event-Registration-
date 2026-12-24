@@ -1,0 +1,52 @@
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 1
+#1 Tech Talk | Seats left: 1
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 1
+Student name: Ali
+Registered for #1. Seats left: 0
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 1
+No events available.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 1
+Student name:   
+Error: Student name is required.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 999
+Student name: Ali
+Error: Unknown event ID.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 1
+Student name: ALI
+Error: Already registered.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 1
+Student name: Sara
+Error: Event is full.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 3
+Event ID: 1
+Student name: Ali
+Cancelled for #1. Seats left: 1
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 2
+Event ID: 1
+Student name: Sara
+Registered for #1. Seats left: 0
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 4
+Admin key: 
+Title: Debate
+Capacity: 2
+Added event #2.
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 1
+#2 Debate | Seats left: 2
+1 List   2 Register   3 Cancel   4 Add (admin)   0 Exit
+Choice: 0

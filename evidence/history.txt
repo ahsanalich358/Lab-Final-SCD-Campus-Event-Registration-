@@ -1,0 +1,7 @@
+f5267e1 Define verified event requirements, backlog and six working prompts
+2da5f13 Add a session registry, seat validation and a guarded console menu
+7afc06b Simplify event classes, share name validation and split menu responsibilities
+b9fb957 Test seven core behaviours and run pytest on each push
+c20c8ff Reproduce the supplied off-by-one capacity defect for the lab
+6833bf4 Reject bookings at exact capacity before adding a name
+eb3651d Cover seat reuse, invalid input, roster privacy and menu access

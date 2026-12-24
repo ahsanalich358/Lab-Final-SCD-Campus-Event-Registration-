@@ -1,0 +1,40 @@
+LOCAL PUSH CI | Git post-receive | refs/heads/main | c20c8ff04a830a3c549f76e7227d1a7f103db2cd
+Local Linux runner. Git archive and an isolated Python environment replace hosted setup actions.
+Using CPython 3.13.5 interpreter at: /usr/bin/python3.13
+Creating virtual environment with seed packages at: venv
+ + pip==26.3.1
+Python 3.13.5
+Executed run steps from .github/workflows/tests.yml using a local wheel cache.
+$ python -m pip install -r requirements-dev.txt
+Looking in links: /workspace/scratch/3b46e5202f91/tmp/wheels
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pytest-8.4.2-py3-none-any.whl (from -r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/coverage-7.10.7-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r requirements-dev.txt (line 2))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/iniconfig-2.3.1-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/packaging-26.4-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pluggy-1.7.0-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pygments-2.21.1-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, coverage, pytest
+
+Successfully installed coverage-7.10.7 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-8.4.2
+Step exit: 0
+$ python -m coverage run --branch --source=events,app -m pytest -q
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_capacity_limit ______________________________
+
+    def test_capacity_limit():
+        registry = Registry()
+        registry.add_event("Tech Talk", 1)
+        assert registry.register(1, "Ali") == 0
+>       with pytest.raises(ValueError, match="Event is full"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_events.py:43: Failed
+=========================== short test summary info ============================
+FAILED tests/test_events.py::test_capacity_limit - Failed: DID NOT RAISE <cla...
+1 failed, 6 passed in 0.06s
+/tmp/tmp26rk8b5l/venv/lib/python3.13/site-packages/coverage/inorout.py:521: CoverageWarning: Module app was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.10.7/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+Step exit: 1
+FAILED | job exit 1

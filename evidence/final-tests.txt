@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /workspace/scratch/3b46e5202f91/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/3b46e5202f91/CampusEvents
+collecting ... collected 27 items
+
+tests/test_boundaries.py::test_refill_exactly_one_seat PASSED            [  3%]
+tests/test_boundaries.py::test_name_matching_and_independent_events PASSED [  7%]
+tests/test_boundaries.py::test_bad_capacity_does_not_consume_id[0] PASSED [ 11%]
+tests/test_boundaries.py::test_bad_capacity_does_not_consume_id[-1] PASSED [ 14%]
+tests/test_boundaries.py::test_bad_capacity_does_not_consume_id[True] PASSED [ 18%]
+tests/test_boundaries.py::test_bad_capacity_does_not_consume_id[1.5] PASSED [ 22%]
+tests/test_boundaries.py::test_bad_capacity_does_not_consume_id[1] PASSED [ 25%]
+tests/test_boundaries.py::test_invalid_title[] PASSED                    [ 29%]
+tests/test_boundaries.py::test_invalid_title[  ] PASSED                  [ 33%]
+tests/test_boundaries.py::test_invalid_title[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 37%]
+tests/test_boundaries.py::test_invalid_title[bad\x1b[31m] PASSED         [ 40%]
+tests/test_boundaries.py::test_name_length_limit_and_failed_cancel PASSED [ 44%]
+tests/test_boundaries.py::test_list_is_independent_and_rules_are_silent PASSED [ 48%]
+tests/test_boundaries.py::test_four_rejections_preserve_the_original_booking PASSED [ 51%]
+tests/test_events.py::test_create_and_list PASSED                        [ 55%]
+tests/test_events.py::test_register PASSED                               [ 59%]
+tests/test_events.py::test_duplicate PASSED                              [ 62%]
+tests/test_events.py::test_invalid_id PASSED                             [ 66%]
+tests/test_events.py::test_capacity_limit PASSED                         [ 70%]
+tests/test_events.py::test_cancel PASSED                                 [ 74%]
+tests/test_events.py::test_blank_name PASSED                             [ 77%]
+tests/test_menu.py::test_four_specific_errors_and_recovery PASSED        [ 81%]
+tests/test_menu.py::test_script_round_trip PASSED                        [ 85%]
+tests/test_menu.py::test_bad_choice_and_id PASSED                        [ 88%]
+tests/test_menu.py::test_admin_success PASSED                            [ 92%]
+tests/test_menu.py::test_admin_missing_and_wrong_key PASSED              [ 96%]
+tests/test_menu.py::test_end_of_input PASSED                             [100%]
+
+============================== 27 passed in 0.23s ==============================

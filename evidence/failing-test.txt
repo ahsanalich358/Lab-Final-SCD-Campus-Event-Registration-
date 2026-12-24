@@ -1,0 +1,19 @@
+c20c8ff04a830a3c549f76e7227d1a7f103db2cd
+$ python -m pytest -q tests/test_events.py::test_capacity_limit
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_capacity_limit ______________________________
+
+    def test_capacity_limit():
+        registry = Registry()
+        registry.add_event("Tech Talk", 1)
+        assert registry.register(1, "Ali") == 0
+>       with pytest.raises(ValueError, match="Event is full"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_events.py:43: Failed
+=========================== short test summary info ============================
+FAILED tests/test_events.py::test_capacity_limit - Failed: DID NOT RAISE <cla...
+1 failed in 0.03s
+exit=1

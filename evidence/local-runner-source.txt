@@ -1,0 +1,31 @@
+#!/usr/bin/python3.13
+"""Local equivalent for this supervised lab repository. Run only trusted revisions."""
+import os, sys, tempfile, subprocess, pathlib, yaml, shlex
+base = pathlib.Path.cwd().parent
+for line in sys.stdin:
+    old, rev, ref = line.split()
+    with tempfile.TemporaryDirectory() as d, open(base/'log'/('ci-'+rev[:7]+'.txt'),'w') as log:
+        def out(s):
+            print(s, file=log, flush=True)
+        out('LOCAL PUSH CI | Git post-receive | '+ref+' | '+rev)
+        out('Local Linux runner. Git archive and an isolated Python environment replace hosted setup actions.')
+        tree = subprocess.check_output(['git','archive',rev])
+        subprocess.run(['tar','xf','-','-C',d],input=tree,check=True)
+        workflow = yaml.load((pathlib.Path(d)/'.github/workflows/tests.yml').read_text(), Loader=yaml.BaseLoader)
+        assert 'push' in workflow['on'] and workflow['permissions']['contents']=='read'
+        steps=workflow['jobs']['test']['steps']
+        assert steps[1]['with']['python-version']=='3.13'
+        env={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+        env.update(PIP_NO_INDEX='1',PIP_FIND_LINKS=str(base/'wheels'),PIP_DISABLE_PIP_VERSION_CHECK='1')
+        subprocess.run(['uv','venv','--python','/usr/bin/python3.13','--seed','--offline',d+'/venv'],check=True,env=env,cwd=d,stdout=log,stderr=log)
+        env['PATH']=d+'/venv/bin:'+env['PATH']
+        subprocess.run(['python','--version'],env=env,cwd=d,stdout=log)
+        out('Executed run steps from .github/workflows/tests.yml using a local wheel cache.')
+        for step in steps:
+            if 'run' not in step: continue
+            out('$ '+step['run'])
+            result=subprocess.run(shlex.split(step['run']),cwd=d,env=env,stdout=log,stderr=subprocess.STDOUT)
+            out('Step exit: '+str(result.returncode))
+            if result.returncode: break
+        out(('FAILED' if result.returncode else 'PASSED')+' | job exit '+str(result.returncode))
+        print('Local pipeline job exit', result.returncode)

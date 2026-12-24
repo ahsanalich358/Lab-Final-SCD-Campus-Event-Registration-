@@ -1,0 +1,32 @@
+LOCAL PUSH CI | Git post-receive | refs/heads/main | eb3651dd0adcac0b66e8358a2571e98f345b9656
+Local Linux runner. Git archive and an isolated Python environment replace hosted setup actions.
+Using CPython 3.13.5 interpreter at: /usr/bin/python3.13
+Creating virtual environment with seed packages at: venv
+ + pip==26.3.1
+Python 3.13.5
+Executed run steps from .github/workflows/tests.yml using a local wheel cache.
+$ python -m pip install -r requirements-dev.txt
+Looking in links: /workspace/scratch/3b46e5202f91/tmp/wheels
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pytest-8.4.2-py3-none-any.whl (from -r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/coverage-7.10.7-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r requirements-dev.txt (line 2))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/iniconfig-2.3.1-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/packaging-26.4-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pluggy-1.7.0-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Processing /workspace/scratch/3b46e5202f91/tmp/wheels/pygments-2.21.1-py3-none-any.whl (from pytest==8.4.2->-r requirements-dev.txt (line 1))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, coverage, pytest
+
+Successfully installed coverage-7.10.7 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-8.4.2
+Step exit: 0
+$ python -m coverage run --branch --source=events,app -m pytest -q
+...........................                                              [100%]
+27 passed in 0.20s
+Step exit: 0
+$ python -m coverage report -m
+Name        Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------
+app.py         60      0     22      0   100%
+events.py      53      0     18      0   100%
+-------------------------------------------------------
+TOTAL         113      0     40      0   100%
+Step exit: 0
+PASSED | job exit 0

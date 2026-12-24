@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /workspace/scratch/3b46e5202f91/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/3b46e5202f91/CampusEvents
+collecting ... collected 7 items
+
+tests/test_events.py::test_create_and_list PASSED                        [ 14%]
+tests/test_events.py::test_register PASSED                               [ 28%]
+tests/test_events.py::test_duplicate PASSED                              [ 42%]
+tests/test_events.py::test_invalid_id PASSED                             [ 57%]
+tests/test_events.py::test_capacity_limit PASSED                         [ 71%]
+tests/test_events.py::test_cancel PASSED                                 [ 85%]
+tests/test_events.py::test_blank_name PASSED                             [100%]
+
+============================== 7 passed in 0.04s ===============================

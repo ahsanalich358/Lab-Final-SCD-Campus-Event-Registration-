@@ -1,0 +1,8 @@
+Initial AI diagnosis before repair
+The test expects ValueError, but none was raised. The condition uses >.
+At equality the check is false, so Sara can take a second seat in a one-seat event.
+Verify with a trace before changing the code.
+Before Ali: 0 > 1 is False
+After booking, seats left = 0
+Before Sara: 1 > 1 is False
+After booking, seats left = -1
