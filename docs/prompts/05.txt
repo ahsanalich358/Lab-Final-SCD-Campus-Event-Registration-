@@ -1,0 +1,7 @@
+Act as a debugger. Use the failing test and the source before editing.
+Build a diagnosis, a minimal fix and an extra boundary test.
+Inputs | Read the failure log, test_capacity_limit and the register method from the failing revision. Compare the number of bookings with capacity.
+Expected output | State a hypothesis first. Trace the comparison at zero and one booking for a one-seat event. Show the smallest fix and rerun the unchanged test.
+Handle | After Alice cancels, let Bilal take the last seat. Try a third name. Check that exactly one seat was released and that the event is full again.
+Constraints | Change the rule only if the trace confirms the cause. Keep the before and after results separate. Measure application coverage only.
+Include | Report the updated test count and a behaviour that passing coverage alone cannot establish.

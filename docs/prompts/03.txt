@@ -1,0 +1,7 @@
+Act as a Python reviewer checking the actual registration code.
+Build a short review of how the program stores names and shows events.
+Inputs | Read events.py and app.py. Compare “ Ali  Khan ” with “ali khan”. Try cancelling with “ALI KHAN”. Inspect what list_available returns.
+Expected output | For each issue give the function, a concrete example, a proposed change and a test that would prove it works.
+Handle | Two people may share a name. A student may join two different events. Treat these as separate cases.
+Constraints | Keep the public methods simple. Compare a shared name helper with separate conversions. Consider whether the menu needs the live roster.
+Include | Accept one change and reject or adapt another. Justify both against the source. Identify any remaining limitation.

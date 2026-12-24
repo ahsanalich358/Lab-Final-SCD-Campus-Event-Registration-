@@ -1,0 +1,7 @@
+Act as a Python 3.13 developer teaching a beginner.
+Build a command-line app with add_event, list_available, register and cancel. Keep input and printing separate from the event rules.
+Inputs | Use a title, a positive integer capacity, a generated positive ID and a student name. Compare names within each event after cleaning spaces and case.
+Expected output | Return event summaries with seats left. Print a short success or error message for each action. Require an admin check before adding events.
+Handle | Reject blank names, bad IDs, duplicates, full events and missing bookings. Check all rules before changing a booking.
+Constraints | Use memory only, standard library code and small documented functions. Keep the admin secret outside the source.
+Include | Show how to run the menu. For one seat, book Ali, reject Sara, cancel Ali and then admit Sara.

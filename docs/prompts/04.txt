@@ -1,0 +1,7 @@
+Act as a pytest engineer testing the public methods in events.py.
+Build a repeatable test suite and demonstrate the supplied capacity defect on a separate Git revision.
+Inputs | Start with a fresh registry per test. Use Tech Talk with one seat. Register Ali, then try Sara. Also test listing, duplicates, bad IDs, blank names and cancellation.
+Expected output | Record a green baseline, then change only the full-event guard from >= to >. Run the same capacity test and capture the failure.
+Handle | Check the booking count after rejection. Make sure that a duplicate test has a seat left so that a full event cannot hide a duplicate error.
+Constraints | Never weaken assertions. Keep the faulty revision out of the final working tree. Use actual terminal output.
+Include | Give the test name, expected exception, observed result and Git revisions so the failure can be repeated.

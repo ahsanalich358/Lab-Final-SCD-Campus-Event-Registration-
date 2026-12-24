@@ -1,0 +1,7 @@
+Act as a release engineer reviewing this small Python project.
+Build a GitHub Actions workflow and an evidence checklist for the team.
+Inputs | Inspect the app, its docstrings, requirements-dev.txt and tests. Use Python 3.13, a push trigger and read-only repository access.
+Expected output | Give the workflow YAML, two risks with fixes, a checked docstring and an AI-use declaration. Run the same test steps on faulty and fixed revisions.
+Handle | A failed test must stop the job. Check missing admin credentials and malformed input. Show how to reproduce both outcomes.
+Constraints | Never print credentials or invent run links. Label local pipeline logs clearly. Distinguish completed checks from student verification.
+Include | Report each exit status, one configuration line to inspect by hand and the precise evidence file for each claim.

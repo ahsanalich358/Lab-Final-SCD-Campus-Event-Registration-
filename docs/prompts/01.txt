@@ -1,0 +1,7 @@
+Act as a requirements analyst for a university lab.
+Build a verified requirements register and a prioritised set of user stories.
+Inputs | Students view events, register and cancel. An admin adds events. Task 2 rejects blank names, unknown IDs, duplicates and full events.
+Expected output | Give each rule an ID, type, source and test. Write at least six functional rules, two quality rules and six MoSCoW stories. Explain every Must.
+Handle | Ask what “available” means when the last seat is taken. Rewrite “validate input” and “clear feedback” as measurable checks.
+Constraints | Label assumptions. Check each candidate against the brief. Challenge the suggestion that every registration needs an email receipt.
+Include | Trace one seat from open to full to open again. Name one rejected idea and explain why.
